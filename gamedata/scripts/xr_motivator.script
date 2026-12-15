@@ -20,6 +20,7 @@ function motivator_binder:__init (obj) super(obj)
 	----memusage.collect_info(self.object, "__init")
 
     self.first_update = false
+    self.invulnerability_check = false
 	self.treasure_processed = false
 end
 
@@ -252,6 +253,16 @@ function motivator_binder:update(delta)
 			death_manager.drop_manager(self.object):create_release_item()
         end        
         self.first_update = true
+    end
+    
+    --For car since car does not trigger hit_callback :(
+    if self.invulnerability_check == false then
+        
+        if (self.object:object("invulnerable") ~= nil) and (self.object:relation(db.actor) ~= game_object.enemy) then
+            self.object:invulnerable(true)
+        end
+        self.invulnerability_check = true
+        
     end
 
     if time_global() - self.last_update > 1000 then
